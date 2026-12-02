@@ -360,8 +360,8 @@ function renderPortfolio(data) {
 
   window.renderOverview?.(data); // 요약 차트 (stats.js)
 
-  // 편집 링크는 내 컴퓨터에서 열었을 때만 표시
-  $("edit-link").hidden = !(location.protocol === "file:" || ["localhost", "127.0.0.1"].includes(location.hostname));
+  // 편집 링크는 시연을 위해 공개 주소에서도 표시. 편집기는 서버에 저장하지 않고 data.js를 내려받게만 하므로 공개된 내용은 바뀌지 않음
+  $("edit-link").hidden = false;
 }
 
 // 편집기의 미리보기라면 편집 중인 내용을 받아서 그림 (같은 출처의 부모 창만 허용)
